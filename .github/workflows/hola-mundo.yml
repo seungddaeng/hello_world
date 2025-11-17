@@ -1,0 +1,24 @@
+name: Hola mundo DevOps 2025
+
+on:
+  workflow_dispatch:
+
+jobs:
+  hola-mundo-java:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Compilar HelloWorld.java
+        run: javac HelloWorld.java
+
+      - name: Ejecutar Hola Mundo
+        run: java HelloWorld
